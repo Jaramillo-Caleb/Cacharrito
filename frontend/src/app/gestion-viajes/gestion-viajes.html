@@ -2,22 +2,26 @@
   <div class="container">
     <div class="header-container">
 
-  <button class="btn-atras" onclick="history.back()">
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
-      class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
-      <path fill-rule="evenodd"
-        d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
-    </svg>
-  </button>
+      <button class="btn-atras" onclick="history.back()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+          class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+          <path fill-rule="evenodd"
+            d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z" />
+        </svg>
+      </button>
 
-  <div class="title-container">
-    <h1 class="title">Gestión Viajes</h1>
-    <p class="subtitle">
-      Administración manual de viajes.
-    </p>
-  </div>
+      <div class="title-container">
+        <h1 class="title">Gestión Viajes</h1>
+        <p class="subtitle">
+          Administración manual de viajes.
+        </p>
+      </div>
 
-</div>
+      <div class="btn-agregar-div">
+        <button class="btn-agregar" (click)="abrirModalAgregar()">+ Nuevo Viaje</button>
+      </div>
+
+    </div>
     <div class="search-card">
 
       <div class="search-row">
@@ -125,20 +129,18 @@
         <input type="number" [(ngModel)]="viaje.precioViaje" [disabled]="tipo === 2" placeholder="Ej. 50000" />
       </div>
 
-      @if (tipo !== 1) {
+      @if (tipo === 2) {
       <div class="form-group">
         <label>Puestos Disponibles</label>
-        <input type="number" [(ngModel)]="viaje.puestosDisponibles" [disabled]="tipo === 2" />
+        <input type="number" [(ngModel)]="viaje.puestosDisponibles" [disabled]="true" />
       </div>
       }
 
-      @if (tipo === 2) {
       <div class="form-group">
         <label>Número de Automóvil</label>
         <input type="text" [(ngModel)]="viaje.automovil.numeroAutomovil" [disabled]="tipo === 2"
           placeholder="Ej. 8875" />
       </div>
-      }
     </div>
 
     <div class="modal-footer">
