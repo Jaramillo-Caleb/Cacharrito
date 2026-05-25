@@ -20,4 +20,5 @@ public interface ViajeRepositorio extends JpaRepository<Viaje, Integer>{
 
     // Eliminar Automóvil
     boolean existsByAutomovil_NumeroAutomovil(Integer numeroAutomovil);
+    List<Viaje> findByAutomovil_NumeroAutomovil(Integer numeroAutomovil);
 }

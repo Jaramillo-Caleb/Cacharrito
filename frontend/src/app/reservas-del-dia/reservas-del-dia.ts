@@ -21,7 +21,6 @@ export class ReservasDelDia implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   constructor(
-    private administradorServicio : AdministradorServicio,
     private reservaServicio: ReservaServicio
   ) {}
 
@@ -29,7 +28,7 @@ export class ReservasDelDia implements OnInit {
     localStorage.setItem('token', 'admin')
     if (isPlatformBrowser(this.detector)) {
       const hoy = new Date().toLocaleDateString('sv-SE');
-      this.administradorServicio.listarReservasDia(hoy).subscribe( dato => {
+      this.reservaServicio.listarReservasDia(hoy).subscribe( dato => {
         this.reservas = dato;
         this.cdr.detectChanges();
       });

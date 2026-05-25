@@ -46,8 +46,7 @@ public class ViajeControlador {
     // Buscar Viaje
     @GetMapping("buscarViaje/")
     public Viaje buscarViaje(@RequestParam int idViaje) {
-        Viaje viaje = viajeRepositorio.findById(idViaje).get();
-        return viaje;
+        return viajeRepositorio.findById(idViaje).orElse(null);
     }
 
     // Eliminar Viaje

@@ -11,7 +11,7 @@ export class ReservaServicio {
   
   private listarR = 'http://localhost:8080/reserva/buscarReservaPorCedulaUsuario';
 
-  private listarRDia = 'http://localhost:8080/administrador/reservasDelDia';
+  private listarRDia = 'http://localhost:8080/reserva/reservasDelDia';
 
   private listarT = 'http://localhost:8080/reserva/listarTodo';
 

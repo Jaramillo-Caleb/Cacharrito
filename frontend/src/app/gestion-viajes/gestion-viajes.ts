@@ -100,7 +100,7 @@ export class GestionViajes implements OnInit {
   }
 
 
-  buscar() {
+buscar() {
     const id = (document.getElementById("inputSearch") as HTMLInputElement).value;
 
     if (!id) {
@@ -108,14 +108,20 @@ export class GestionViajes implements OnInit {
       return;
     }
 
-    this.viajeServicio.BuscarViaje(id).subscribe(dato => {
-      if (dato) {
-        this.viajes.set([dato]);
-      } else {
+    this.viajeServicio.BuscarViaje(id).subscribe({
+      next: (dato) => {
+        if (dato) {
+          this.viajes.set([dato]);
+        } else {
+          this.viajes.set([]);
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error al buscar viaje:', err);
         this.viajes.set([]);
-        alert("No se encontró ningún viaje con ese ID");
+        this.cdr.detectChanges();
       }
-      this.cdr.detectChanges(); 
     });
   }
 }
