@@ -5,15 +5,15 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AutomovilServicio {
 
-  private listarA = 'http://localhost:8080/automoviles/listarAutomoviles';
+  private listarA = 'https://cacharrito-production.up.railway.app/automoviles/listarAutomoviles';
 
-  private crearA = 'http://localhost:8080/automoviles/crearAutomovil';
+  private crearA = 'https://cacharrito-production.up.railway.app/automoviles/crearAutomovil';
 
-  private buscarA = 'http://localhost:8080/automoviles/buscarAutomovil'
+  private buscarA = 'https://cacharrito-production.up.railway.app/automoviles/buscarAutomovil'
 
-  private editarA = 'http://localhost:8080/automoviles/editarAutomovil';
+  private editarA = 'https://cacharrito-production.up.railway.app/automoviles/editarAutomovil';
 
-  private eliminarA = 'http://localhost:8080/automoviles/eliminarAutomovil';
+  private eliminarA = 'https://cacharrito-production.up.railway.app/automoviles/eliminarAutomovil';
 
   constructor(private http: HttpClient) {}
 

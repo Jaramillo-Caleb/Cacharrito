@@ -9,12 +9,12 @@ import { HttpClient, HttpParams  } from '@angular/common/http';
 export class ViajeServicio {
   constructor(private httpCliente: HttpClient){}
 
-  private listarV = 'http://localhost:8080/viaje/listarViajesDisponibles/';
-  private obtenerV = 'http://localhost:8080/viaje/buscarViaje/';
-  private listarTodo = 'http://localhost:8080/viaje/listarTodo/';
-  private guardarV = 'http://localhost:8080/viaje/crearViaje/';
-  private actualizarV = 'http://localhost:8080/viaje/editarViaje/';
-  private eliminarV = 'http://localhost:8080/viaje/eliminarViaje/';
+  private listarV = 'https://cacharrito-production.up.railway.app/viaje/listarViajesDisponibles/';
+  private obtenerV = 'https://cacharrito-production.up.railway.app/viaje/buscarViaje/';
+  private listarTodo = 'https://cacharrito-production.up.railway.app/viaje/listarTodo/';
+  private guardarV = 'https://cacharrito-production.up.railway.app/viaje/crearViaje/';
+  private actualizarV = 'https://cacharrito-production.up.railway.app/viaje/editarViaje/';
+  private eliminarV = 'https://cacharrito-production.up.railway.app/viaje/eliminarViaje/';
 
   consultarViaje(destino: string, fecha: string) : Observable<ViajeEntidad[]>  {
     const params = new HttpParams().set('destino', destino).set('fecha', fecha);
