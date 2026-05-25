@@ -37,7 +37,7 @@ export class viajesDisponibles implements OnInit {
 
   ngOnInit(){}
 
-  buscar() {
+  consultarViaje() {
     if (!this.destino || !this.fecha) {
       alert("Introduce destino y fecha, por favor");
       return;
