@@ -52,6 +52,18 @@ export class GestionViajes implements OnInit {
     this.tipo = 1;
   }
 
+  abrirModalAgregar() {
+    this.tipo = 1;
+    this.viaje = {
+      destino: '',
+      fechaSalida: '',
+      horaSalida: '',
+      precioViaje: null,
+      automovil: { numeroAutomovil: '' }
+    };
+    this.abrirModal();
+  }
+
   guardar() {
     if (!this.viaje.destino || !this.viaje.precioViaje || !this.viaje.automovil.numeroAutomovil || 
     !this.viaje.fechaSalida || !this.viaje.horaSalida) {
@@ -64,21 +76,26 @@ export class GestionViajes implements OnInit {
     }
 
     if (this.tipo === 1) {
-      this.AutomovilServicio.buscarAutomovil(this.viaje.automovil.numeroAutomovil).subscribe(automovilData => {
-        this.viaje.automovil = automovilData;
-        this.viaje.puestosDisponibles = automovilData.cantidadPuestos;
-        this.viajeServicio.GuardarViaje(this.viaje).subscribe(() => {
+      this.viajeServicio.GuardarViaje(this.viaje).subscribe({
+        next: () => {
           this.listarV();
           this.cerrarModal();
-        });
-      }, error => {
-        console.error('Error al buscar automóvil:', error);
-        alert('No se encontró el automóvil con el número especificado.');
+        },
+        error: (err) => {
+          console.error("Error al guardar viaje:", err);
+          alert(err.error?.message || "Ocurrió un error al guardar el viaje");
+        }
       });
     } else {
-      this.viajeServicio.actualizarViaje(this.viaje).subscribe(() => {
-        this.listarV();
-        this.cerrarModal();
+      this.viajeServicio.actualizarViaje(this.viaje).subscribe({
+        next: () => {
+          this.listarV();
+          this.cerrarModal();
+        },
+        error: (err) => {
+          console.error("Error al actualizar viaje:", err);
+          alert(err.error?.message || "Ocurrió un error al actualizar el viaje. Verifique la capacidad del automóvil.");
+        }
       });
     }
   }
@@ -100,7 +117,7 @@ export class GestionViajes implements OnInit {
   }
 
 
-buscar() {
+  buscar() {
     const id = (document.getElementById("inputSearch") as HTMLInputElement).value;
 
     if (!id) {
@@ -108,20 +125,14 @@ buscar() {
       return;
     }
 
-    this.viajeServicio.BuscarViaje(id).subscribe({
-      next: (dato) => {
-        if (dato) {
-          this.viajes.set([dato]);
-        } else {
-          this.viajes.set([]);
-        }
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error al buscar viaje:', err);
+    this.viajeServicio.BuscarViaje(id).subscribe(dato => {
+      if (dato) {
+        this.viajes.set([dato]);
+      } else {
         this.viajes.set([]);
-        this.cdr.detectChanges();
+        alert("No se encontró ningún viaje con ese ID");
       }
+      this.cdr.detectChanges(); 
     });
   }
 }
