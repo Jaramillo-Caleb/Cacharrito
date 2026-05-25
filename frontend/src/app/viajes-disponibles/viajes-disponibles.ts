@@ -35,7 +35,7 @@ export class viajesDisponibles implements OnInit {
     return false;
   }
 
-  ngOnInit(): void {}
+  ngOnInit(){}
 
   buscar() {
     if (!this.destino || !this.fecha) {
