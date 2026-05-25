@@ -9,7 +9,7 @@ import { ReservaEntidad } from '../entidades/reserva-entidad';
 export class AdministradorServicio {
 
     private  apiUrl = 'http://localhost:8080/administrador/login';
-    private listarRDia = 'http://localhost:8080/administrador/reservasDelDia';
+    
 
     constructor(private http: HttpClient) { }
     
@@ -17,10 +17,5 @@ export class AdministradorServicio {
         const loginCodificado = btoa(`${usuario}:${contrasena}`);
         const headers = new HttpHeaders({'Authorization': `Basic ${loginCodificado}`});
         return this.http.get(this.apiUrl, { headers, responseType: 'text' as 'json' });
-    }
-
-    listarReservasDia(fecha: string) : Observable<ReservaEntidad[]> {
-        const params = new HttpParams().set('fecha', fecha)
-        return this.http.get<ReservaEntidad[]>(this.listarRDia, {params});
     }
 }

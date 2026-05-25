@@ -74,7 +74,7 @@ public class AdministradorControlador {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Header de autorización faltante");
     }
 
-     @GetMapping("/reservasDelDia")
+    @GetMapping("/reservasDelDia")
     public List<Reserva> reservasPorDia(@RequestParam ("fecha") String fecha) {
         return reservaRepositorio.listarPorDia(fecha);
     }
