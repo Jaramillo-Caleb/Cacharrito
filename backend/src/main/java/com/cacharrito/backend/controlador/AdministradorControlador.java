@@ -1,7 +1,6 @@
 package com.cacharrito.backend.controlador;
 
 import java.util.Base64;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -14,13 +13,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cacharrito.backend.modelo.Administrador;
-import com.cacharrito.backend.modelo.Reserva;
+
 import com.cacharrito.backend.repositorio.AdministradorRepositorio;
-import com.cacharrito.backend.repositorio.ReservaRepositorio;
 
 @RestController
 @RequestMapping("/administrador") 
@@ -29,9 +26,6 @@ public class AdministradorControlador {
 
     @Autowired
     private AdministradorRepositorio administradorRepositorio;
-
-    @Autowired
-    private ReservaRepositorio reservaRepositorio;
 
     @PostMapping("/registro")
     public ResponseEntity<?> registro(@RequestBody Map<String, String> body) {
@@ -72,10 +66,5 @@ public class AdministradorControlador {
             }
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Header de autorización faltante");
-    }
-
-    @GetMapping("/reservasDelDia")
-    public List<Reserva> reservasPorDia(@RequestParam ("fecha") String fecha) {
-        return reservaRepositorio.listarPorDia(fecha);
     }
 }

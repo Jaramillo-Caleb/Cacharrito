@@ -58,8 +58,8 @@ export class GestionViajes implements OnInit {
       destino: '',
       fechaSalida: '',
       horaSalida: '',
-      precioViaje: null,
-      automovil: { numeroAutomovil: '' }
+      precioViaje: 0,
+      automovil: { numeroAutomovil: 0 }
     };
     this.abrirModal();
   }
@@ -75,6 +75,8 @@ export class GestionViajes implements OnInit {
       this.viaje.horaSalida = this.viaje.horaSalida + ":00";
     }
 
+    this.viaje.automovil.numeroAutomovil = +this.viaje.automovil.numeroAutomovil;
+    this.viaje.precioViaje = +this.viaje.precioViaje;
     if (this.tipo === 1) {
       this.viajeServicio.GuardarViaje(this.viaje).subscribe({
         next: () => {
