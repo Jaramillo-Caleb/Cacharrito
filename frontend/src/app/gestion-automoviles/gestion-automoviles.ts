@@ -49,7 +49,7 @@ export class GestionAutomoviles implements OnInit {
       return;
     }
     const filtrados = this.automoviles().filter(a =>
-      a.numeroAutomovil.toString().includes(termino)
+      a.numeroAutomovil.toString() === termino
     );
     this.automovilesFiltrados.set(filtrados);
   }

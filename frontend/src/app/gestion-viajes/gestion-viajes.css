@@ -468,3 +468,30 @@
 .btn-atras:hover {
     color: #2563eb;
 }
+.header-container{
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.btn-atras{
+    position: absolute;
+    left: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.title-container{
+    text-align: center;
+}
+
+.title{
+    margin: 0;
+}
+
+.subtitle{
+    margin: 5px 0 0 0;
+}
