@@ -3,6 +3,7 @@ package com.cacharrito.backend.controlador;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +25,7 @@ import jakarta.transaction.Transactional;
 
 @RestController
 @RequestMapping("/viaje/")
-@CrossOrigin(origins = "https://nimble-bombolone-5cdd68.netlify.app")
+@CrossOrigin(origins= "http://localhost:4200")
 public class ViajeControlador {
     
     @Autowired
@@ -36,43 +37,39 @@ public class ViajeControlador {
     @Autowired
     private AutomovilRepositorio automovilRepositorio;
 
-    // Listar Viajes Disponibles
-    @GetMapping("listarViajesDisponibles/")
+    @GetMapping("listarViajes/")
     public List<Viaje> listarViajes(@RequestParam("destino") String destino, @RequestParam("fecha") String fecha){
         List<Viaje> viajes = viajeRepositorio.listarViajes(destino, fecha);
         return viajes;
     }
 
-    // Buscar Viaje
     @GetMapping("buscarViaje/")
     public Viaje buscarViaje(@RequestParam int idViaje) {
-        return viajeRepositorio.findById(idViaje).orElse(null);
+        Viaje viaje = viajeRepositorio.findById(idViaje).get();
+        return viaje;
     }
 
-    // Eliminar Viaje
     @Transactional
     @DeleteMapping("eliminarViaje/")
-    public Boolean eliminarViaje(@RequestParam("idViaje") int idViaje) {
-    
+    public ResponseEntity<?> eliminarViaje(@RequestParam("idViaje") int idViaje) {
+
         List<Reserva> reservas = reservaRepositorio.findByViaje_IdViaje(idViaje);
-    
-        for (Reserva r : reservas) {
-            reservaRepositorio.deleteById(r.getIdReserva());
+
+        if (!reservas.isEmpty()) {
+            return ResponseEntity.status(409).body("No se puede eliminar el viaje porque tiene reservas activas.");
         }
-    
+
         viajeRepositorio.deleteById(idViaje);
-    
-        return true;
+
+        return ResponseEntity.ok(true);
     }
 
-    // Listar todo 
     @GetMapping("listarTodo/")
     public List<Viaje> listarTodo() {
         return viajeRepositorio.findAll();
     }
 
-    // Crear viaje
-    @PostMapping("crearViaje/")
+    @PostMapping("guardarViaje/")
     public Viaje guardarViaje(@RequestBody Viaje viaje) {
         if (viaje.getAutomovil() != null) {
             Automovil automovil = automovilRepositorio
@@ -86,8 +83,7 @@ public class ViajeControlador {
         return viajeRepositorio.save(viaje);
     }
 
-    // Editar Viaje
-    @PutMapping("editarViaje/")
+    @PutMapping("actualizarViaje/")
     public Viaje actualizarViaje(@RequestBody Viaje viaje) {
         Viaje viajeExistente = viajeRepositorio.findById(viaje.getIdViaje())
             .orElseThrow(() -> new RuntimeException("El viaje no existe"));
