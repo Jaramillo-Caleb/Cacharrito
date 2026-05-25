@@ -9,15 +9,22 @@ import { ReservaEntidad } from '../entidades/reserva-entidad';
 export class ReservaServicio {
   constructor(private httpCliente: HttpClient){}
   
-  private guardarR = 'http://localhost:8080/reserva/guardareserva/';
-  private listarR = 'http://localhost:8080/reserva/listarReservas/';
-  private listarT = 'http://localhost:8080/reserva/listarTodo/';
-  private cancelarR = 'http://localhost:8080/reserva/actualizarReserva/';
-  private eliminarR = 'http://localhost:8080/reserva/eliminarReserva/';
-  private buscarPorA = 'http://localhost:8080/reserva/buscarPorAutomovil/';
+  private listarR = 'http://localhost:8080/reserva/buscarReservaPorCedulaUsuario';
+
+  private listarRDia = 'http://localhost:8080/administrador/reservasDelDia';
+
+  private listarT = 'http://localhost:8080/reserva/listarTodo';
+
+  private crearR = 'http://localhost:8080/reserva/crearReserva';
+
+  private cancelarR = 'http://localhost:8080/reserva/actualizarReserva';
+
+  private eliminarR = 'http://localhost:8080/reserva/eliminarReserva';
+
+  private buscarPorA = 'http://localhost:8080/reserva/buscarReservaPorAutomovil';
 
   guardarReserva(reserva: ReservaEntidad): Observable<any> {
-    return this.httpCliente.post(this.guardarR, reserva);
+    return this.httpCliente.post(this.crearR, reserva);
   }
   buscarPorCedula(cedula: string): Observable<any> {
     const params = new HttpParams().set('cedula', cedula)
@@ -32,6 +39,12 @@ export class ReservaServicio {
   listarTodo(): Observable<ReservaEntidad[]> {
     return this.httpCliente.get<ReservaEntidad[]>(this.listarT);
   }
+
+  
+  listarReservasDia(fecha: string) : Observable<ReservaEntidad[]> {
+      const params = new HttpParams().set('fecha', fecha)
+      return this.httpCliente.get<ReservaEntidad[]>(this.listarRDia, {params});
+    }
 
   cancelarReserva(reserva: ReservaEntidad): Observable<any> {
     return this.httpCliente.put(this.cancelarR, reserva);

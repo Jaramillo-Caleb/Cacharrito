@@ -34,14 +34,20 @@ public class ReservaControlador {
     @Autowired
     private UsuarioRepositorio repoUsuario;
 
-    // Mostrar todas las reservas
-    @GetMapping("listarTodo/")
+    // Listar Reservas
+    @GetMapping("listarTodo")
     public List<Reserva> mostrarRerservas () {
         return repoReserva.findAll();
     }
 
-    // Guardar reserva
-    @PostMapping("guardareserva/")
+    // Listar Reservas del día
+    @GetMapping("reservasDelDia")
+    public List<Reserva> reservasPorDia(@RequestParam ("fecha") String fecha) {
+        return repoReserva.listarPorDia(fecha);
+    }
+
+    // Crear reserva
+    @PostMapping("crearReserva")
     public Reserva guardarReserva(@RequestBody Reserva reserva) {
         repoUsuario.save(reserva.getUsuario());
 
@@ -57,20 +63,20 @@ public class ReservaControlador {
     }
     
     // Buscar reserva por cedula
-    @GetMapping("listarReservas/")
+    @GetMapping("buscarReservaPorCedulaUsuario")
     public List<Reserva> listarReservas(@RequestParam ("cedula") String cedula){
         List<Reserva> r = repoReserva.findByUsuarioCedula(cedula);
         return r;
     }
 
     // Buscar reservas por numero de automovil
-    @GetMapping("buscarPorAutomovil/")
+    @GetMapping("buscarReservaPorAutomovil")
     public List<Reserva> buscarPorAutomovil(@RequestParam ("numeroAutomovil") int numeroAutomovil) {
         return repoReserva.findByViaje_Automovil_NumeroAutomovil(numeroAutomovil);
     }
 
     // Eliminar reserva
-    @DeleteMapping("eliminarReserva/")
+    @DeleteMapping("eliminarReserva")
     public Optional<Reserva> eliminarReserva(@RequestBody int idReserva){
         Optional<Reserva> reserva = repoReserva.findById(idReserva);
         repoReserva.deleteById(idReserva);
@@ -78,7 +84,7 @@ public class ReservaControlador {
     }
 
     // Actualizar reserva
-    @PutMapping("actualizarReserva/")
+    @PutMapping("actualizarReserva")
     public Reserva actualizarReserva(@RequestBody Reserva reserva){
         return repoReserva.save(reserva);
     }

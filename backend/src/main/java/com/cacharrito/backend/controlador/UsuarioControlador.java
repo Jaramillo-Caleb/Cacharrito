@@ -16,7 +16,7 @@ public class UsuarioControlador {
     private UsuarioRepositorio repoUsuario;
 
     // Buscar usuario por cédula
-    @GetMapping("/buscar")
+    @GetMapping("/listarUsuariosPorAutomovil")
     public ResponseEntity<Usuario> buscarCedula(@RequestParam String cedula) {
         return ResponseEntity.ok(repoUsuario.findById(cedula).orElse(null));
     }

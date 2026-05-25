@@ -6,7 +6,7 @@ import { UsuarioEntidad } from '../entidades/usuario-entidad';
   providedIn: 'root',
 })
 export class UsuarioServicio {
-  private buscarU = 'http://localhost:8080/usuario/buscar';
+  private buscarU = 'http://localhost:8080/usuario/listarUsuariosPorAutomovil';
 
   constructor(private http: HttpClient) {}
 

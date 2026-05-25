@@ -36,18 +36,21 @@ public class ViajeControlador {
     @Autowired
     private AutomovilRepositorio automovilRepositorio;
 
-    @GetMapping("listarViajes/")
+    // Listar Viajes Disponibles
+    @GetMapping("listarViajesDisponibles/")
     public List<Viaje> listarViajes(@RequestParam("destino") String destino, @RequestParam("fecha") String fecha){
         List<Viaje> viajes = viajeRepositorio.listarViajes(destino, fecha);
         return viajes;
     }
 
+    // Buscar Viaje
     @GetMapping("buscarViaje/")
     public Viaje buscarViaje(@RequestParam int idViaje) {
         Viaje viaje = viajeRepositorio.findById(idViaje).get();
         return viaje;
     }
 
+    // Eliminar Viaje
     @Transactional
     @DeleteMapping("eliminarViaje/")
     public Boolean eliminarViaje(@RequestParam("idViaje") int idViaje) {
@@ -63,12 +66,14 @@ public class ViajeControlador {
         return true;
     }
 
+    // Listar todo 
     @GetMapping("listarTodo/")
     public List<Viaje> listarTodo() {
         return viajeRepositorio.findAll();
     }
 
-    @PostMapping("guardarViaje/")
+    // Crear viaje
+    @PostMapping("crearViaje/")
     public Viaje guardarViaje(@RequestBody Viaje viaje) {
         if (viaje.getAutomovil() != null) {
             Automovil automovil = automovilRepositorio
@@ -81,7 +86,8 @@ public class ViajeControlador {
         return viajeRepositorio.save(viaje);
     }
 
-    @PutMapping("actualizarViaje/")
+    // Editar Viaje
+    @PutMapping("editarViaje/")
     public Viaje actualizarViaje(@RequestBody Viaje viaje) {
     
         if (viaje.getAutomovil() != null) {

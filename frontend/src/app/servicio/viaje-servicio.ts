@@ -9,11 +9,11 @@ import { HttpClient, HttpParams  } from '@angular/common/http';
 export class ViajeServicio {
   constructor(private httpCliente: HttpClient){}
 
-  private listarV = 'http://localhost:8080/viaje/listarViajes/';
+  private listarV = 'http://localhost:8080/viaje/listarViajesDisponibles/';
   private obtenerV = 'http://localhost:8080/viaje/buscarViaje/';
   private listarTodo = 'http://localhost:8080/viaje/listarTodo/';
-  private guardarV = 'http://localhost:8080/viaje/guardarViaje/';
-  private actualizarV = 'http://localhost:8080/viaje/actualizarViaje/';
+  private guardarV = 'http://localhost:8080/viaje/crearViaje/';
+  private actualizarV = 'http://localhost:8080/viaje/editarViaje/';
   private eliminarV = 'http://localhost:8080/viaje/eliminarViaje/';
 
   consultarViaje(destino: string, fecha: string) : Observable<ViajeEntidad[]>  {
