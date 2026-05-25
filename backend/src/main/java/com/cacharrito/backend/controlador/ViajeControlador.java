@@ -37,7 +37,7 @@ public class ViajeControlador {
     @Autowired
     private AutomovilRepositorio automovilRepositorio;
 
-    @GetMapping("listarViajes/")
+    @GetMapping("listarViajesDisponibles/")
     public List<Viaje> listarViajes(@RequestParam("destino") String destino, @RequestParam("fecha") String fecha){
         List<Viaje> viajes = viajeRepositorio.listarViajes(destino, fecha);
         return viajes;
