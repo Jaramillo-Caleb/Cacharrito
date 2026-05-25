@@ -73,7 +73,7 @@ export class GestionViajes implements OnInit {
     this.abrirModal();
   }
 
-  guardar() {
+  GuardarViaje() {
     if (!this.viaje.destino || !this.viaje.precioViaje || !this.viaje.automovil.numeroAutomovil || 
     !this.viaje.fechaSalida || !this.viaje.horaSalida) {
       alert("Por favor, complete todos los campos");
@@ -121,14 +121,14 @@ export class GestionViajes implements OnInit {
     }
   }
 
-  editar(v: ViajeEntidad) {
+  actualizarViaje(v: ViajeEntidad) {
     this.tipo = 0;
     this.viaje = JSON.parse(JSON.stringify(v));
     this.viaje.fechaSalida = this.viaje.fechaSalida.split('T')[0];
     this.abrirModal();
   }
 
-  eliminar(id: number) {
+  eliminarViaje(id: number) {
   if (confirm("¿Está seguro de eliminar este viaje?")) {
     this.viajeServicio.EliminarViaje(id).subscribe({
       next: () => {
@@ -147,7 +147,7 @@ export class GestionViajes implements OnInit {
   }
 }
 
-  buscar() {
+  buscarViaje() {
     const id = (document.getElementById("inputSearch") as HTMLInputElement).value;
 
     if (!id) {
