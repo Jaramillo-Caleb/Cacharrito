@@ -12,8 +12,8 @@ export class ViajeServicio {
   private listarV = 'https://cacharrito-production.up.railway.app/viaje/listarViajesDisponibles/';
   private obtenerV = 'https://cacharrito-production.up.railway.app/viaje/buscarViaje/';
   private listarTodo = 'https://cacharrito-production.up.railway.app/viaje/listarTodo/';
-  private guardarV = 'https://cacharrito-production.up.railway.app/viaje/crearViaje/';
-  private actualizarV = 'https://cacharrito-production.up.railway.app/viaje/editarViaje/';
+  private guardarV = 'https://cacharrito-production.up.railway.app/viaje/guardarViaje/';
+  private actualizarV = 'https://cacharrito-production.up.railway.app/viaje/actualizarViaje/';
   private eliminarV = 'https://cacharrito-production.up.railway.app/viaje/eliminarViaje/';
 
   consultarViaje(destino: string, fecha: string) : Observable<ViajeEntidad[]>  {
