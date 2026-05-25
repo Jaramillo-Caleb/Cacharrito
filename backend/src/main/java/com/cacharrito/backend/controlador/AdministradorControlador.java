@@ -24,7 +24,7 @@ import com.cacharrito.backend.repositorio.ReservaRepositorio;
 
 @RestController
 @RequestMapping("/administrador") 
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "https://nimble-bombolone-5cdd68.netlify.app")
 public class AdministradorControlador {
 
     @Autowired

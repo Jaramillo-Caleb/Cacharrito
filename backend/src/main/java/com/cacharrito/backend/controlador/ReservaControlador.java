@@ -22,7 +22,7 @@ import com.cacharrito.backend.repositorio.ViajeRepositorio;
 
 @RestController
 @RequestMapping("reserva/")
-@CrossOrigin(origins= "http://localhost:4200/")
+@CrossOrigin(origins = "https://nimble-bombolone-5cdd68.netlify.app")
 public class ReservaControlador {
     
     @Autowired

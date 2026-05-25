@@ -26,7 +26,7 @@ import jakarta.transaction.Transactional;
 
 @RestController
 @RequestMapping("/automoviles")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "https://nimble-bombolone-5cdd68.netlify.app")
 public class AutomovilControlador {
 
     @Autowired

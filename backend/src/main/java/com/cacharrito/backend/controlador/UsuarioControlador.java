@@ -9,7 +9,7 @@ import com.cacharrito.backend.repositorio.UsuarioRepositorio;
 
 @RestController
 @RequestMapping("/usuario")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "https://nimble-bombolone-5cdd68.netlify.app")
 public class UsuarioControlador {
 
     @Autowired
