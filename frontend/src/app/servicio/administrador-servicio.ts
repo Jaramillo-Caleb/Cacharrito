@@ -8,7 +8,7 @@ import { ReservaEntidad } from '../entidades/reserva-entidad';
 })
 export class AdministradorServicio {
 
-    private  apiUrl = 'https://cacharrito-production.up.railway.app/administrador/login';
+    private  apiUrl = 'http://localhost:8080/administrador/login';
     
 
     constructor(private http: HttpClient) { }

@@ -9,19 +9,19 @@ import { ReservaEntidad } from '../entidades/reserva-entidad';
 export class ReservaServicio {
   constructor(private httpCliente: HttpClient){}
   
-  private listarR = 'https://cacharrito-production.up.railway.app/reserva/buscarReservaPorCedulaUsuario';
+  private listarR = 'http://localhost:8080/reserva/buscarReservaPorCedulaUsuario';
 
-  private listarRDia = 'https://cacharrito-production.up.railway.app/reserva/reservasDelDia';
+  private listarRDia = 'http://localhost:8080/reserva/reservasDelDia';
 
-  private listarT = 'https://cacharrito-production.up.railway.app/reserva/listarTodo';
+  private listarT = 'http://localhost:8080/reserva/listarTodo';
 
-  private crearR = 'https://cacharrito-production.up.railway.app/reserva/crearReserva';
+  private crearR = 'http://localhost:8080/reserva/crearReserva';
 
-  private cancelarR = 'https://cacharrito-production.up.railway.app/reserva/actualizarReserva';
+  private cancelarR = 'http://localhost:8080/reserva/actualizarReserva';
 
-  private eliminarR = 'https://cacharrito-production.up.railway.app/reserva/eliminarReserva';
+  private eliminarR = 'http://localhost:8080/reserva/eliminarReserva';
 
-  private buscarPorA = 'https://cacharrito-production.up.railway.app/reserva/buscarReservaPorAutomovil';
+  private buscarPorA = 'http://localhost:8080/reserva/buscarReservaPorAutomovil';
 
   guardarReserva(reserva: ReservaEntidad): Observable<any> {
     return this.httpCliente.post(this.crearR, reserva);

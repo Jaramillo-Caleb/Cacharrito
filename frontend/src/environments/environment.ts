@@ -1,4 +1,4 @@
 export const environment = {
-    production: true,
-    apiurl: 'https://cacharrito-production.up.railway.app'
+    production: false,
+    apiurl: 'http://localhost:8080'
 };
