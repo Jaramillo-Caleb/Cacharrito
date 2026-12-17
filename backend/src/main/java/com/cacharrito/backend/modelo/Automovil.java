@@ -14,7 +14,7 @@ public class Automovil {
     private int numeroAutomovil;
 
     @Column(name="cantidadPuestos", nullable=false)
-    private int cantidadPuestos;
+    private Integer cantidadPuestos;
 
     public Automovil(int numeroAutomovil, int cantidadPuestos) {
         this.numeroAutomovil = numeroAutomovil;
@@ -31,11 +31,11 @@ public class Automovil {
         this.numeroAutomovil = numeroAutomovil; 
     }
 
-    public int getCantidadPuestos() {
+    public Integer getCantidadPuestos() {
         return this.cantidadPuestos;
     }
 
-    public void setCantidadPuestos(int cantidadPuestos) {
+    public void setCantidadPuestos(Integer cantidadPuestos) {
         this.cantidadPuestos = cantidadPuestos; 
     }
 }

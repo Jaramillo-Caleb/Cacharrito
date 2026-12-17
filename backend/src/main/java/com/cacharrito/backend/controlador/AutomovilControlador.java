@@ -46,8 +46,17 @@ public class AutomovilControlador {
 
     // Crear Automóvil
     @PostMapping("/crearAutomovil")
-    public Automovil guardar(@RequestBody Automovil automovil) {
-        return repoAuto.guardar(automovil);
+    public ResponseEntity<?> guardar(@RequestBody Automovil automovil) {
+        if (automovil.getNumeroAutomovil() <= 0) {
+            return ResponseEntity.badRequest().body("El número de automóvil debe ser positivo.");
+        }
+        if (!cantidadPuestosValida(automovil.getCantidadPuestos())) {
+            return ResponseEntity.badRequest().body("La cantidad de puestos debe ser un entero entre 1 y 50.");
+        }
+        if (repoAuto.existsById(automovil.getNumeroAutomovil())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Ya existe un automóvil con ese número.");
+        }
+        return ResponseEntity.ok(repoAuto.guardar(automovil));
     }
 
     //Buscar Automóvil
@@ -60,9 +69,19 @@ public class AutomovilControlador {
 
     // Editar Automóvil
     @PutMapping("/editarAutomovil")
-    public Automovil actualizar(@RequestParam Integer numeroAutomovil, @RequestBody Automovil automovil) {
+    public ResponseEntity<?> actualizar(@RequestParam Integer numeroAutomovil, @RequestBody Automovil automovil) {
+        if (numeroAutomovil == null || numeroAutomovil <= 0) {
+            return ResponseEntity.badRequest().body("El número de automóvil debe ser positivo.");
+        }
+        if (!cantidadPuestosValida(automovil.getCantidadPuestos())) {
+            return ResponseEntity.badRequest().body("La cantidad de puestos debe ser un entero entre 1 y 50.");
+        }
         automovil.setNumeroAutomovil(numeroAutomovil);
-        return repoAuto.save(automovil);
+        return ResponseEntity.ok(repoAuto.save(automovil));
+    }
+
+    private boolean cantidadPuestosValida(Integer cantidadPuestos) {
+        return cantidadPuestos != null && cantidadPuestos >= 1 && cantidadPuestos <= 50;
     }
 
     // Eliminar Automóvil
